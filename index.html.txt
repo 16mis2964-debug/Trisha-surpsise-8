@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Only Jaan - Trishuuu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff8fa3;
+            --deep-red: #d00000;
+            --soft-red: #ff4d6d;
+            --dark-red-bg: #1a0003;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark-red-bg);
+            color: #ffe5ec;
+            overflow: hidden;
+        }
+
+        /* --- Lock Screen --- */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark-red-bg);
+            z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 20px;
+        }
+
+        #lock-screen h2 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--primary-pink); }
+        
+        #passInput {
+            padding: 15px; border-radius: 25px; border: 2px solid var(--soft-red);
+            background: rgba(255, 255, 255, 0.1); color: white;
+            text-align: center; font-size: 1.1rem; width: 280px; outline: none; margin-bottom: 20px;
+        }
+
+        #unlockBtn {
+            padding: 15px 45px; border-radius: 50px;
+            background: linear-gradient(45deg, var(--deep-red), var(--soft-red));
+            color: white; border: none; cursor: pointer; font-weight: bold; font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.5); transition: 0.3s;
+        }
+
+        #cooldown-msg { color: #ff4d6d; font-weight: bold; margin-top: 20px; display: none; font-size: 1.2rem; }
+
+        /* --- Main Content --- */
+        #mainContent { display: none; overflow-y: auto; height: 100vh; }
+        .container { position: relative; z-index: 10; max-width: 700px; margin: 40px auto; padding: 30px; background: rgba(30, 0, 5, 0.85); border-radius: 30px; border: 2px solid var(--soft-red); text-align: center; }
+        
+        .slideshow { width: 100%; height: 450px; position: relative; margin: 30px 0; border-radius: 20px; overflow: hidden; border: 3px solid var(--primary-pink); }
+        .slide { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.5s ease; }
+        .slide.active { opacity: 1; }
+
+        .ans-btn { padding: 10px 40px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; }
+        #noBtn { background: #5a0001; color: #ff8fa3; position: absolute; transition: 0.1s; }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <h2>Key to My Heart ❤️</h2>
+        <input type="password" id="passInput" placeholder="SohanTrisha....">
+        <button id="unlockBtn">Dede ek Umma 💋</button>
+        <div id="cooldown-msg">Galat Password! 😂 Punishment start... <br> Wait: <span id="seconds">60</span>s</div>
+    </div>
+
+    <div id="mainContent">
+        <div class="container">
+            <h1 style="font-family: 'Dancing Script'; font-size: 3.5rem;">For My Trishuuu ❤️</h1>
+            
+            <div style="background: rgba(255, 77, 109, 0.2); padding: 15px; border-radius: 15px; margin-bottom: 20px;">
+                <p style="margin:0; font-size: 0.9rem;">Our Journey Since Feb 10, 2025:</p>
+                <div id="timer" style="font-size: 1.3rem; font-weight: bold;"></div>
+            </div>
+
+            <button style="background:var(--deep-red); color:white; border:none; padding:12px 25px; border-radius:50px; cursor:pointer;" id="playBtn">❤️ Play: Ye Tune Kya Kiya ❤️</button>
+            <audio id="loveSong" loop><source src="Ye Tune Kya Kiya.mp3" type="audio/mpeg"></audio>
+
+            <div class="slideshow">
+                <img src="IMG_20251231_120800_173.jpg" class="slide active">
+                <img src="IMG_20251231_120740_974.jpg" class="slide">
+                <img src="IMG_20251231_120805_517.jpg" class="slide">
+                <img src="Snapchat-2133591018.jpg" class="slide">
+                <img src="IMG_20251231_120753_349.jpg" class="slide">
+                <img src="Snapchat-1471396927.jpg" class="slide">
+                <img src="IMG_20251231_090103_460.jpg" class="slide">
+            </div>
+
+            <p style="text-align: left; line-height: 1.8; white-space: pre-line;">
+                [Your full message about the sun, the moon, and the respect you didn't learn 😂]
+            </p>
+
+            <div style="margin-top:50px; position:relative; height:150px;">
+                <h3>Do you love me back? 🥺</h3>
+                <button id="yesBtn" style="padding:10px 30px; background:var(--soft-red); border:none; color:white; border-radius:10px;">YES! ❤️</button>
+                <button id="noBtn" class="ans-btn">No 😢</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playKissSound() {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        const pass = "SohanTrisha10feb2035";
+        const input = document.getElementById('passInput');
+        const btn = document.getElementById('unlockBtn');
+        const coolMsg = document.getElementById('cooldown-msg');
+        let isLocked = false;
+
+        btn.onclick = () => {
+            if(isLocked) return;
+            playKissSound(); // The "Mwah" sound
+
+            if(input.value === pass) {
+                document.getElementById('lock-screen').style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById('lock-screen').style.display = "none";
+                    document.getElementById('mainContent').style.display = "block";
+                    document.body.style.overflow = "auto";
+                    startLogic();
+                }, 500);
+            } else {
+                isLocked = true;
+                btn.style.display = "none";
+                coolMsg.style.display = "block";
+                let timeLeft = 60;
+                const timer = setInterval(() => {
+                    timeLeft--;
+                    document.getElementById('seconds').innerText = timeLeft;
+                    if(timeLeft <= 0) {
+                        clearInterval(timer);
+                        isLocked = false;
+                        btn.style.display = "block";
+                        coolMsg.style.display = "none";
+                    }
+                }, 1000);
+            }
+        };
+
+        function startLogic() {
+            const start = new Date("February 10, 2025").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const d = Math.floor((now-start)/86400000);
+                const h = Math.floor(((now-start)%86400000)/3600000);
+                document.getElementById('timer').innerText = `${d} Days ${h} Hours`;
+            }, 1000);
+
+            const audio = document.getElementById('loveSong');
+            document.getElementById('playBtn').onclick = () => audio.paused ? audio.play() : audio.pause();
+
+            let cur = 0;
+            const slides = document.querySelectorAll('.slide');
+            setInterval(() => {
+                slides[cur].classList.remove('active');
+                cur = (cur + 1) % slides.length;
+                slides[cur].classList.add('active');
+            }, 3500);
+
+            const no = document.getElementById('noBtn');
+            no.onmouseover = () => {
+                no.style.left = Math.random() * 80 + "%";
+                no.style.top = Math.random() * 80 + "%";
+            };
+        }
+    </script>
+</body>
+</html>
